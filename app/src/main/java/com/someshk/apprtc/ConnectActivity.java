@@ -21,7 +21,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
 import androidx.annotation.Nullable;
 import android.util.Log;
 import android.view.ContextMenu;
@@ -48,7 +49,7 @@ import java.util.Random;
 /**
  * Handles the initial setup where the user selects which room to join.
  */
-public class ConnectActivity extends Activity {
+public class ConnectActivity extends AppCompatActivity {
     private static final String TAG = "ConnectActivity";
     private static final int CONNECTION_REQUEST = 1;
     private static final int PERMISSION_REQUEST = 2;

@@ -596,7 +596,7 @@ public class PeerConnectionClient {
         // Use ECDSA encryption.
         rtcConfig.keyType = KeyType.ECDSA;
         // Enable DTLS for normal calls and disable for loopback calls.
-        rtcConfig.enableDtlsSrtp = !peerConnectionParameters.loopback;
+//        rtcConfig.enableDtlsSrtp = !peerConnectionParameters.loopback;
         rtcConfig.sdpSemantics = SdpSemantics.UNIFIED_PLAN;
         peerConnection = factory.createPeerConnection(rtcConfig, pcObserver);
         if (dataChannelEnabled) {
@@ -962,13 +962,13 @@ public class PeerConnectionClient {
 
     private static String getSdpVideoCodecName(PeerConnectionParameters parameters) {
         switch (parameters.videoCodec) {
+            case VIDEO_CODEC_H264_HIGH:
+            case VIDEO_CODEC_H264_BASELINE:
+                return VIDEO_CODEC_H264;
             case VIDEO_CODEC_VP8:
                 return VIDEO_CODEC_VP8;
             case VIDEO_CODEC_VP9:
                 return VIDEO_CODEC_VP9;
-            case VIDEO_CODEC_H264_HIGH:
-            case VIDEO_CODEC_H264_BASELINE:
-                return VIDEO_CODEC_H264;
             default:
                 return VIDEO_CODEC_VP8;
         }
